@@ -144,4 +144,23 @@ print(a)
 print(d) # Note d and a will have different values
 
 
+(8) Calculate Pi 
 
+noofterms = 100
+
+# Create numerator array
+numerator = np.ones(shape=(1, noofterms))
+print("numerator is: {0} ".format(numerator))
+# Change alternate values from +1 to -1
+numerator = np.empty((noofterms,),int)
+numerator[::2]=1
+numerator[1::2] = -1
+#numerator[0, 1::2] = -1
+print("numerator is: {0} ".format(numerator))
+# Denominator = 1, 3, 5, 7 ...
+
+# Sum all terms and multiply by 4
+denominator = np.linspace(1, noofterms*2-1, noofterms)
+print('denominator is: ', denominator)
+pival = 4.0*np.sum(numerator/denominator)
+print('The value of pi is {0}'.format(pival))
